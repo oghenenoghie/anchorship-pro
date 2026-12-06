@@ -9,7 +9,9 @@ const manrope = localFont({ src: "./fonts/manrope-latin-wght-normal.woff2", vari
 const description = "Offshore vessel charter: FPSOs, pipe and cable laying vessels, tankers, tugs, workboats, well intervention vessels, jack-ups, pontoons and dredgers for offshore and marine operations.";
 export const metadata: Metadata = {
   title: { default: "Anchorship | Offshore Vessel Charter", template: "%s | Anchorship" }, description,
-  metadataBase: new URL(siteUrl("http://localhost:3000")), applicationName: "Anchorship",
+  // Without NEXT_PUBLIC_SITE_URL a production build must still name the public domain in canonical and share URLs,
+  // as the sitemap and robots.txt do; localhost is only a sensible base on a developer's machine.
+  metadataBase: new URL(siteUrl(process.env.NODE_ENV === "production" ? undefined : "http://localhost:3000")), applicationName: "Anchorship",
   openGraph: { type: "website", siteName: "Anchorship", locale: "en_GB", title: "Anchorship | Offshore Vessel Charter", description },
   twitter: { card: "summary_large_image", title: "Anchorship | Offshore Vessel Charter", description },
 };
