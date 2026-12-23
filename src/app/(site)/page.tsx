@@ -13,6 +13,8 @@ import { EmptyState } from "@/components/empty-state";
 import { HeroMedia } from "@/components/hero-media";
 import { GetForm } from "@/components/get-form";
 import { MarineIllustration } from "@/components/marine-illustration";
+import { ChristmasBand, HeroGreeting, HeroSnow } from "@/components/christmas";
+import { isChristmas } from "@/lib/season";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -27,6 +29,7 @@ const STRENGTHS = [
 ];
 
 export default async function HomePage() {
+  const christmas = isChristmas();
   let featured: VesselListing[] = [];
   let content: Awaited<ReturnType<typeof getPublishedContent>> = { services: [], projects: [], articles: [], equipment: [] };
   let counts: Record<string, number> | undefined;
@@ -44,8 +47,10 @@ export default async function HomePage() {
       {/* A · Hero */}
       <section data-hero className="surface-dark relative isolate overflow-hidden">
         <HeroMedia />
+        {christmas && <HeroSnow />}
         <div className="container-wide flex min-h-[600px] items-center pb-40 pt-16 md:min-h-[640px] md:pt-20 lg:min-h-[700px] lg:pb-44 lg:pt-24">
           <div className="max-w-2xl">
+            {christmas && <HeroGreeting />}
             <p className="eyebrow">Offshore vessel charter</p>
             <h1 className="mt-5 font-display text-[2.35rem] font-extrabold uppercase leading-[1.02] tracking-[-.01em] sm:text-5xl xl:text-[3.6rem]">
               Offshore vessels.<span className="mt-1 block text-marine-300">Ready for your next operation.</span>
@@ -81,6 +86,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {christmas && <ChristmasBand />}
 
       {/* D · Nine vessel categories */}
       <section aria-labelledby="categories-title" className="section-pad">

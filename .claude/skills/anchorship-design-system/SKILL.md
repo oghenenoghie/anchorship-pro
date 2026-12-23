@@ -60,6 +60,7 @@ Read this before changing any public or admin UI. Extend what exists; do not cre
 | PageHero, SectionHeading, Breadcrumbs | page-hero.tsx, section-heading.tsx, breadcrumbs.tsx | Breadcrumbs also emit BreadcrumbList JSON-LD. |
 | Buttons | `.btn` + `.btn-primary` (teal), `.btn-dark`, `.btn-outline`/`.btn-secondary`, `.btn-light` (on navy), `.btn-sm`, `.text-link` | 44px default height, 36px small. One teal primary action per view region. |
 | HeroMedia, HeroMotionToggle | hero-media.tsx, hero-motion-toggle.tsx | Homepage hero background: two photos in `src/assets/hero` (colour grade baked in), CSS push-in and cross-fade on a 10 s loop (`.hero-shot` in globals.css), pause button (WCAG 2.2.2), still and without the button under reduced motion. Decorative (`alt=""`). The first image is `priority` (LCP). |
+| HeaderLights, HeroSnow, HeroGreeting, ChristmasBand | christmas.tsx | Seasonal, shown only between the dates in src/lib/season.ts (tested), then off by itself. Lights follow a vessel dressed overall: port red, starboard green, warm lamp. These colours are for this design only. Snow stops with the hero pause button and is hidden under reduced motion. |
 | MarineIllustration | marine-illustration.tsx | See illustration rules below. |
 | MarineCategoryCard, CategoryGrid | category-card.tsx | Count shows real published listings or "On request". |
 | VesselCard, VesselGrid | vessel-card.tsx | Particulars as label/value rows; image or labelled "Category illustration". |

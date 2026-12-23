@@ -231,14 +231,17 @@ type Props = {
   // Slow continuous wave movement. Reserved for one hero-scale drawing per page; disabled for reduced motion.
   drift?: boolean;
   className?: string;
+  // Extra line work drawn over the vessel on the same canvas (used by the Christmas design).
+  children?: React.ReactNode;
 };
 
-export function MarineIllustration({ kind, title, tone = "light", drift = false, className = "" }: Props) {
+export function MarineIllustration({ kind, title, tone = "light", drift = false, className = "", children }: Props) {
   const classes = ["illus", tone === "dark" && "illus-dark", drift && "illus-drift", className].filter(Boolean).join(" ");
   return (
     <svg viewBox={VIEWBOX} className={classes} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} focusable="false" preserveAspectRatio="xMidYMid meet">
       {title && <title>{title}</title>}
       {DRAWINGS[kind]}
+      {children}
       <Water />
     </svg>
   );
