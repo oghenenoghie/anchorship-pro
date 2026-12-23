@@ -140,10 +140,30 @@
   100% { opacity: 0; transform: scale(1.08) translate3d(0, 0, 0) rotate(0deg); }
 }
 
+/* Christmas (src/components/christmas.tsx), rendered only between the dates in src/lib/season.ts. The header lights
+   switch on once along the string and then stay still; only the hero snow keeps moving, under the hero pause button. */
+@layer components {
+  .xmas-lamp { fill: #ffd27a; }
+  .xmas-port { fill: #ff5f57; }
+  .xmas-starboard { fill: #3fcf8e; }
+  .illus .xmas-tree { fill: #123f3a; stroke: #3fcf8e; }
+  .xmas-bulb { animation: xmas-on .5s ease-out both; }
+  /* Thinned out behind the text: evenly on small screens, on the left only from lg. */
+  .hero-snow { opacity: .55; }
+  @media (min-width: 1024px) { .hero-snow { opacity: 1; mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 45%, #000 68%); } }
+  .hero-snow-layer { position: absolute; inset: -480px 0 0; background-repeat: repeat; animation: snow-fall linear infinite; will-change: transform; }
+  .hero-snow-far { opacity: .5; animation-duration: 40s; background-size: 320px 480px; background-image: radial-gradient(circle at 83px 208px, #fff 0.6px, transparent 1.7px), radial-gradient(circle at 43px 426px, #fff 0.7px, transparent 1.8px), radial-gradient(circle at 193px 304px, #fff 0.7px, transparent 1.8px), radial-gradient(circle at 265px 115px, #fff 0.5px, transparent 1.5px), radial-gradient(circle at 228px 220px, #fff 0.5px, transparent 1.5px), radial-gradient(circle at 52px 288px, #fff 0.5px, transparent 1.5px), radial-gradient(circle at 295px 69px, #fff 0.6px, transparent 1.7px), radial-gradient(circle at 304px 37px, #fff 0.8px, transparent 2.0px), radial-gradient(circle at 209px 31px, #fff 0.7px, transparent 1.8px), radial-gradient(circle at 29px 291px, #fff 0.8px, transparent 2.0px), radial-gradient(circle at 154px 220px, #fff 0.7px, transparent 1.9px), radial-gradient(circle at 66px 298px, #fff 0.6px, transparent 1.6px), radial-gradient(circle at 98px 58px, #fff 0.6px, transparent 1.7px), radial-gradient(circle at 102px 196px, #fff 0.7px, transparent 1.8px); }
+  .hero-snow-near { opacity: .9; animation-duration: 24s; background-size: 440px 480px; background-image: radial-gradient(circle at 370px 38px, #fff 1.0px, transparent 2.4px), radial-gradient(circle at 322px 111px, #fff 1.3px, transparent 3.0px), radial-gradient(circle at 278px 224px, #fff 1.3px, transparent 2.9px), radial-gradient(circle at 244px 305px, #fff 1.4px, transparent 3.2px), radial-gradient(circle at 191px 159px, #fff 1.5px, transparent 3.4px), radial-gradient(circle at 98px 363px, #fff 1.1px, transparent 2.6px), radial-gradient(circle at 47px 300px, #fff 1.4px, transparent 3.2px), radial-gradient(circle at 259px 454px, #fff 1.2px, transparent 2.7px), radial-gradient(circle at 235px 153px, #fff 1.2px, transparent 2.7px), radial-gradient(circle at 43px 66px, #fff 1.3px, transparent 3.0px), radial-gradient(circle at 90px 393px, #fff 1.3px, transparent 2.9px); }
+  [data-paused] .hero-snow-layer { animation-play-state: paused; }
+}
+@keyframes xmas-on { from { opacity: .15; } to { opacity: 1; } }
+@keyframes snow-fall { to { transform: translate3d(0, 480px, 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .illus-drift .wave, .illus-drift .wave-2 { animation: none; }
   .hero-shot { animation: none; }
-  .hero-motion-toggle { display: none; }
+  .hero-motion-toggle, .hero-snow { display: none; }
+  .xmas-bulb { animation: none; }
 }
